@@ -4,18 +4,19 @@ import { Nav } from '../Components/Nav';
 import { StepsLayout } from './StepsLayout';
 import bookingMachine from '../machines/BookingMachine';
 import './BaseLayout.css';
+import { useEffect } from 'react';
 
 const BaseLayout = () => {
   const [state, send] = useMachine(bookingMachine);
 
-  console.log('nuestra maquina', state);
-  console.log('matches true', state.matches('initial'));
-  console.log('matches false', state.matches('tickets'));
-  console.log('can', state.can('FINISH'));
+  useEffect(() => {
+    console.log('Estado actual:', state.value);
+    console.log('Contexto actual:', state.context);
+  }, [state]);
   return (
     <div className='BaseLayout'>
-      <Nav />
-      <StepsLayout />
+      <Nav state={state} send={send}/>
+      <StepsLayout state={state} send={send}/>
     </div>
   );
 }
