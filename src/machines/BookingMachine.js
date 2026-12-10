@@ -1,32 +1,74 @@
-import { createMachine } from "xstate";
+import { createMachine, assign } from "xstate";
 
 const BookingMachine = createMachine({
   id: "buy plane tickets",
   initial: "initial",
+  context: {
+    passengers: [],
+    selectedCountry: '',
+  },
   states: {
     initial: {
       on: {
-        START: "search",
+        START: {
+          target: "search",
+        },
       },
     },
     search: {
       on: {
-        CONTINUE: "passengers",
-        CANCEL: "initial",
+        CONTINUE: {
+          target: "passengers",
+          actions: assign({
+            selectedCountry: ({event}) => event.selectedCountry
+          })
+        },
+        CANCEL: {
+          target: "initial",
+          actions: assign({
+            selectedCountry: ({context}) => context.selectedCountry = "",
+          })
+        },
       },
     },
     tickets: {
       on: {
-        FINISH: "initial",
+        FINISH: {
+          target: "initial",
+          actions: assign({
+            selectedCountry: ({context}) => context.selectedCountry = "",
+            passengers: ({context}) => context.passengers = []
+          })
+        },
       },
     },
     passengers: {
       on: {
         DONE: "tickets",
-        CANCEL: "initial",
+        CANCEL: {
+          target: "initial",
+          actions: assign({
+            selectedCountry: ({context}) => context.selectedCountry = "",
+            passengers: ({context}) => context.passengers = []
+          })
+        },
+        ADD: {
+          target: "passengers",
+          actions: assign(
+            ({context, event}) => context.passengers.push(event.newPassenger)
+          )
+        }
       },
     },
-  },
-});
+  }, 
+},
+{
+  actions: {
+    imprimirInicio: () => console.log('Imprimir Inicio'),
+    imprimirEntrada: () => console.log("Imprimir entrada a search"),
+    imprimirSalida: () => console.log("Imprimir salida del search"),
+  }
+}
+);
 
 export default BookingMachine;

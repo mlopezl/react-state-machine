@@ -14,12 +14,16 @@ export const Passengers = ({ state, send }) => {
 
   const submit = (e) => {
     e.preventDefault();
+    send({type: "ADD", newPassenger: value})
     changeValue('');
   }
 
   return (
     <form onSubmit={submit} className='Passengers'>
       <p className='Passengers-title title'>Agrega a las personas que van a volar ✈️</p>
+      {state.context.passengers.map((passenger, index) => (
+  <li key={index}>{passenger}</li>
+))}
       <input 
         id="name" 
         name="name" 
