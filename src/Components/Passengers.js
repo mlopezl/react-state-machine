@@ -22,7 +22,7 @@ export const Passengers = ({ state, send }) => {
     <form onSubmit={submit} className='Passengers'>
       <p className='Passengers-title title'>Agrega a las personas que van a volar ✈️</p>
       {state.context.passengers.map((passenger, index) => (
-  <li key={index}>{passenger}</li>
+  <p key={index}>{passenger}</p>
 ))}
       <input 
         id="name" 

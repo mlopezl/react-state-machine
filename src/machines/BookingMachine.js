@@ -1,4 +1,31 @@
-import { createMachine, assign } from "xstate";
+import { createMachine, assign, fromPromise } from "xstate";
+import { fetchCountries } from "../Utils/api";
+
+const fillCountries = {
+  initial: 'loading',
+  states: {
+    loading: {
+      invoke: {
+        id: 'getCountries',
+        src: fromPromise(() => fetchCountries()),
+        onDone: {
+          target: 'success',
+          actions: assign({ countries: ({event}) => event.output})
+        },
+        onError: {
+          target: 'failure',
+          actions: assign({error: "Fallo el request"}),
+        }
+      }
+    },
+    success: {},
+    failure: {
+      on: {
+        RETRY: { target: 'loading'}
+      }
+    }
+  }
+}
 
 const BookingMachine = createMachine({
   id: "buy plane tickets",
@@ -6,6 +33,8 @@ const BookingMachine = createMachine({
   context: {
     passengers: [],
     selectedCountry: '',
+    countries: [],
+    error: '',
   },
   states: {
     initial: {
@@ -30,8 +59,18 @@ const BookingMachine = createMachine({
           })
         },
       },
+      ...fillCountries,
     },
     tickets: {
+      after: {
+        5000: {
+          target: "initial",
+          actions:  assign({
+            selectedCountry: ({context}) => context.selectedCountry = "",
+            passengers: ({context}) => context.passengers = []
+          })
+        }
+      },
       on: {
         FINISH: {
           target: "initial",
@@ -44,7 +83,10 @@ const BookingMachine = createMachine({
     },
     passengers: {
       on: {
-        DONE: "tickets",
+        DONE: {
+          target: "tickets",
+          guard: "moreThanOnePassenger",
+        },
         CANCEL: {
           target: "initial",
           actions: assign({
@@ -67,7 +109,12 @@ const BookingMachine = createMachine({
     imprimirInicio: () => console.log('Imprimir Inicio'),
     imprimirEntrada: () => console.log("Imprimir entrada a search"),
     imprimirSalida: () => console.log("Imprimir salida del search"),
-  }
+  },
+  guards: {
+    moreThanOnePassenger: ({context}) => {
+      return context.passengers.length > 0;
+    }
+  },
 }
 );
 
