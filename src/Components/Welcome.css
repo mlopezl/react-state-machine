@@ -1,8 +1,3 @@
-.Welcome {
-  display: flex;
-  flex-direction: column;
-}
-
-.Welcome-cancel {
-  margin-left: auto;
-}
+.Welcome { display: flex; flex-direction: column; gap: 18px; }
+.Welcome-description { margin: 0; }
+.Welcome-cancel { align-self: flex-end; }

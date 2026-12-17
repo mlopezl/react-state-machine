@@ -1,16 +1,14 @@
-.Search {
-  display: flex;
-  flex-direction: column;
-}
-
+.Search { display: flex; flex-direction: column; gap: 20px; }
 .Search-select {
-  font-size: 1rem;
-  margin: 16px 0;
-  border-radius: 8px;
-  padding: 8px;
-  border: none;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background-color: #f8faff;
+  color: var(--ink);
+  cursor: pointer;
 }
-
-.Search-continue {
-  margin-left: auto;
-};
+.Search-select:hover { border-color: #9aafe4; }
+.Search-continue { align-self: flex-end; }

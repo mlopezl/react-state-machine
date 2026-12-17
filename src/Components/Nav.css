@@ -1,18 +1,36 @@
 .Nav {
+  box-sizing: border-box;
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 12px;
   width: 100%;
-  max-width: 400px;
-  background-color: rgba(255,255,255, 0.7);
-  padding: 16px;
-  border-top-left-radius: 8px;
-  border-top-right-radius: 8px;
+  max-width: 460px;
+  min-height: 86px;
+  padding: 20px 32px;
+  background: linear-gradient(110deg, #385ed2, #14245b 85%);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-bottom: 3px solid #7896f1;
+  border-radius: 12px 12px 0 0;
+  box-shadow: 0 10px 30px rgba(4, 14, 53, 0.18);
 }
-
 .Nav-logo {
-  font-size: 2rem;
-  font-weight: bold;
   margin: 0;
-  color: #293684;
+  color: #fff;
+  font-size: 1.55rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+.Nav-cancel {
+  flex-shrink: 0;
+  min-height: 38px;
+  padding: 8px 12px;
+  border-color: rgba(255, 255, 255, 0.55);
+  background-color: rgba(255, 255, 255, 0.12);
+  color: #fff;
+}
+.Nav-cancel:hover { background-color: rgba(255, 255, 255, 0.22); border-color: #fff; }
+@media (max-width: 480px) {
+  .Nav { padding: 18px 22px; }
+  .Nav-logo { font-size: 1.35rem; }
 }

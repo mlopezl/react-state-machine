@@ -1,5 +1,7 @@
 # Book a Fly
 
+[![Leer en español](https://img.shields.io/badge/Leer_en-Espa%C3%B1ol-3156C7?style=for-the-badge)](README.es.md)
+
 A small flight booking demo built with React and XState. Choose a destination country, add passengers, and view a ticket summary. The interface is in Spanish. This project does not search for real flights or process payments.
 
 **Live demo:** https://mlopezl.github.io/react-state-machine/
